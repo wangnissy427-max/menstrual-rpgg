@@ -698,7 +698,7 @@ let padAuto=null;window.__padAuto=()=>padAuto&&padAuto();window.__padTest=()=>{G
 const padGame=done=>{let miss=0,rewarded=false;
  const reward=()=>{if(rewarded)return;rewarded=true;applyFx({k:miss<=1?2:1});badge('月經生活小達人');G.flags.padDone=1};
  if(fast){reward();done();return}
- const IM=n=>'pg/'+n;
+ const IM=n=>n;
  const root=document.createElement('div');root.className='pg2';document.body.appendChild(root);
  let alive=true;const close=()=>{alive=false;root.remove();padAuto=null;done()};padAuto=()=>{reward();close()};
  const STEPS=[
@@ -876,7 +876,7 @@ const padGame=done=>{let miss=0,rewarded=false;
   <div class="pg2-endc"><div class="pg2-an"></div><div class="pg2-say"><span class="nm2" style="background:#D9825F">小安</span><p>「原來換衛生棉沒有那麼難！我知道下次該怎麼做了。」</p></div></div>
   <div class="know" style="margin-top:22px"><span class="tg">📖 三個重點</span><p style="margin:0 0 4px">① 使用過的衛生棉要<b>包好，丟進垃圾桶</b>。</p><p style="margin:0 0 4px">② 衛生棉要<b>適時更換</b>，依照經血量及產品說明調整。</p><p style="margin:0">③ 更換<b>前後記得洗手</b>。</p></div>
   <p class="pg2-badge">🏅 獲得徽章：<b>月經生活小達人</b></p><div class="row" style="justify-content:center"><button class="btn" id="g2a">↺ 再挑戰一次</button><button class="btn pri" id="g2c">完成</button></div></div>`;
-  const a=root.querySelector('.pg2-an');a.innerHTML='<img src="pg/an.webp" alt="小安" style="width:100%;display:block">';
+  const a=root.querySelector('.pg2-an');a.innerHTML='<img src="an.webp" alt="小安" style="width:100%;display:block">';
   root.querySelector('#g2c').onclick=close;root.querySelector('#g2a').onclick=()=>{alive=false;root.remove();padGame(done)}};
  NB.onclick=()=>{if(NB.disabled)return;if(cur<6)go(cur+1);else end()};RB.onclick=()=>go(cur);
  st.innerHTML=`<div class="pg2-intro"><p>小安墊著的衛生棉已經用了一段時間，該換新的了。</p><button class="btn pri" id="g2go">開始任務</button></div>`;
